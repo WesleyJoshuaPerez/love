@@ -1,0 +1,238 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Dancing+Script:wght@700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4, #ffd1ff);
+}
+
+/* Floating Hearts Background */
+
+body::before,
+body::after {
+  content: "❤ ❤ ❤ ❤ ❤ ❤ ❤ ❤ ❤";
+  position: absolute;
+  color: rgba(255, 255, 255, 0.18);
+  font-size: 45px;
+  animation: fall 18s linear infinite;
+}
+
+body::after {
+  left: 60%;
+  animation-duration: 24s;
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(-200px);
+  }
+
+  to {
+    transform: translateY(120vh);
+  }
+}
+
+/* Main Card */
+
+.container {
+  width: 90%;
+  max-width: 520px;
+
+  background: rgba(255, 255, 255, 0.22);
+
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+
+  border-radius: 25px;
+
+  padding: 35px;
+
+  text-align: center;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+}
+
+/* Heading */
+
+h1 {
+  font-family: "Dancing Script", cursive;
+  font-size: 58px;
+  color: #ff2d55;
+}
+
+/* Subtitle */
+
+.subtitle {
+  color: white;
+  margin: 20px 0;
+  line-height: 1.6;
+}
+
+/* Images */
+
+#loveImg,
+#mwaImg {
+  width: 260px;
+  max-width: 100%;
+
+  border-radius: 20px;
+
+  border: 5px solid white;
+
+  box-shadow:
+    0 0 20px hotpink,
+    0 0 40px rgba(255, 105, 180, 0.5);
+}
+
+#loveImg {
+  display: block;
+  margin: auto;
+}
+
+#mwaImg {
+  display: none;
+  margin: auto;
+  animation: pop 0.6s ease;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  80% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+h2 {
+  margin-top: 25px;
+  color: white;
+}
+
+/* Buttons */
+
+.buttons {
+  position: relative;
+
+  width: 100%;
+
+  height: 180px;
+
+  margin-top: 25px;
+}
+
+button {
+  position: absolute;
+
+  padding: 15px 35px;
+
+  border: none;
+
+  border-radius: 40px;
+
+  font-size: 18px;
+
+  cursor: pointer;
+
+  transition: 0.25s;
+}
+
+#yesBtn {
+  background: #ff2d55;
+
+  color: white;
+
+  left: 18%;
+
+  top: 70px;
+}
+
+#yesBtn:hover {
+  transform: scale(1.08);
+
+  box-shadow: 0 10px 20px rgba(255, 45, 85, 0.4);
+}
+
+#noBtn {
+  background: #666;
+
+  color: white;
+
+  left: 60%;
+
+  top: 70px;
+}
+
+/* Message */
+
+#message {
+  margin-top: 20px;
+
+  color: #ff2d55;
+
+  font-size: 24px;
+
+  font-weight: bold;
+}
+
+/* Floating Hearts after YES */
+
+.heart {
+  position: fixed;
+
+  pointer-events: none;
+
+  animation: floatHeart linear forwards;
+}
+
+@keyframes floatHeart {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(-110vh) scale(2);
+    opacity: 0;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 45px;
+  }
+
+  .container {
+    padding: 25px;
+  }
+
+  #loveImg,
+  #mwaImg {
+    width: 220px;
+  }
+
+  button {
+    font-size: 16px;
+    padding: 12px 28px;
+  }
+}
